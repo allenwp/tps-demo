@@ -19,15 +19,15 @@ var metalfx_supported: bool = RenderingServer.get_current_rendering_driver_name(
 
 var DEFAULTS := {
 	video = {
-		display_mode = Window.MODE_EXCLUSIVE_FULLSCREEN,
+		display_mode = Window.MODE_WINDOWED,
 		vsync = DisplayServer.VSYNC_ENABLED,
 		max_fps = 0,
 		resolution_scale = 1.0,
-		scale_filter = Viewport.SCALING_3D_MODE_METALFX_TEMPORAL if metalfx_supported else Viewport.SCALING_3D_MODE_FSR2,
+		scale_filter = Viewport.SCALING_3D_MODE_BILINEAR, # Viewport.SCALING_3D_MODE_METALFX_TEMPORAL if metalfx_supported else Viewport.SCALING_3D_MODE_FSR2,
 	},
 	rendering = {
 		taa = false,
-		msaa = Viewport.MSAA_DISABLED,
+		msaa = Viewport.MSAA_8X,
 		fxaa = false,
 		shadow_mapping = true,
 		gi_type = GIType.VOXEL_GI,
@@ -53,7 +53,7 @@ func _input(input_event: InputEvent) -> void:
 
 
 func load_settings() -> void:
-	config_file.load(CONFIG_FILE_PATH)
+	#config_file.load(CONFIG_FILE_PATH)
 	# Initialize defaults for values not found in the existing configuration file,
 	# so we don't have to specify them every time we use `ConfigFile.get_value()`.
 	for section in DEFAULTS:
@@ -92,7 +92,7 @@ func apply_graphics_settings(window: Window, environment: Environment, scene_roo
 		RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_HIGH, false, 0.5, 2, 50, 300)
 	else:
 		environment.ssao_enabled = true
-		RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_MEDIUM, true, 0.5, 2, 50, 300)
+		RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_HIGH, true, 0.5, 2, 50, 300)
 
 	if Settings.config_file.get_value("rendering", "ssil_quality") == -1:
 		environment.ssil_enabled = false
@@ -103,5 +103,5 @@ func apply_graphics_settings(window: Window, environment: Environment, scene_roo
 		environment.ssil_enabled = true
 		RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_HIGH, true, 0.5, 2, 50, 300)
 
-	environment.glow_enabled = Settings.config_file.get_value("rendering", "bloom")
-	environment.volumetric_fog_enabled = Settings.config_file.get_value("rendering", "volumetric_fog")
+	#environment.glow_enabled = Settings.config_file.get_value("rendering", "bloom")
+	#environment.volumetric_fog_enabled = Settings.config_file.get_value("rendering", "volumetric_fog")

@@ -373,7 +373,7 @@ text = "Max value: 1.0"
 [node name="hdr-mode-parent" type="CanvasGroup" parent="SDR-HDR" unique_id=940905106]
 
 [node name="hdr-mode-stroke" type="Label" parent="SDR-HDR/hdr-mode-parent" unique_id=953645488]
-self_modulate = Color(1.1681067, 2.16369, 2.8562698, 1)
+self_modulate = Color(0.490349, 0.9342518, 1.2430536, 1)
 offset_left = 41.0
 offset_top = 2.0
 offset_right = 357.0
@@ -398,7 +398,7 @@ text = "HDR"
 [node name="sdr-mode-parent" type="CanvasGroup" parent="SDR-HDR" unique_id=1201356379]
 
 [node name="sdr-mode-stroke" type="Label" parent="SDR-HDR/sdr-mode-parent" unique_id=1944092892]
-self_modulate = Color(1.1681067, 2.16369, 2.8562698, 1)
+self_modulate = Color(0.490349, 0.9342518, 1.2430536, 1)
 offset_left = 41.0
 offset_top = 2.0
 offset_right = 327.0

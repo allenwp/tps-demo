@@ -15,3 +15,9 @@ func _process(_delta: float) -> void:
 	DisplayServer.window_set_hdr_output_max_luminance(reference_luminance * pow(2.0, animation_value * MAX_STOPS))
 	var output_max_value := get_window().get_output_max_linear_value()
 	max_value.text = "Max value: %.2f" % output_max_value
+
+func _input(event: InputEvent) -> void:
+	if event.is_action("screenshot"):
+		var image: Image = get_window().get_texture().get_image()
+		image.save_exr("screenshot.exr")
+		

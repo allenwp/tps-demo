@@ -1,0 +1,642 @@
+[gd_scene format=3 uid="uid://d2bfyud62ahca"]
+
+[ext_resource type="Script" uid="uid://ccxbls23ev7u3" path="res://level/level.gd" id="1_k2rd1"]
+[ext_resource type="PackedScene" uid="uid://ddbnmy6um5fjg" path="res://level/geometry/scenes/core.tscn" id="2_dyjl5"]
+[ext_resource type="PackedScene" uid="uid://bh1lh032pmey2" path="res://level/geometry/scenes/structure.tscn" id="3_dimgt"]
+[ext_resource type="PackedScene" uid="uid://bpihm2o3g658" path="res://level/geometry/scenes/props.tscn" id="4_cj36n"]
+[ext_resource type="PackedScene" uid="uid://dgvowmn3iop44" path="res://level/geometry/scenes/lights.tscn" id="5_70p4f"]
+[ext_resource type="Environment" uid="uid://cnn46umvf55rs" path="res://level/geometry/environment.tres" id="6_vessl"]
+[ext_resource type="VoxelGIData" uid="uid://bw86lhn5p1ovp" path="res://level/geometry/giprobe_data.res" id="7_cd3of"]
+[ext_resource type="AudioStream" uid="uid://vxxm8xm1fr6y" path="res://level/level_music.ogg" id="8_cyga7"]
+[ext_resource type="PackedScene" uid="uid://dln4kthc3tvfv" path="res://level/forklift/flying_forklift.tscn" id="9_8p81g"]
+[ext_resource type="Script" uid="uid://6ec6m14rhsxi" path="res://level/debug.gd" id="10_yls66"]
+[ext_resource type="CompressedTexture3D" uid="uid://b2x2pkclq230n" path="res://level/level.GPUParticlesCollisionSDF3D_data.exr" id="11_ruenu"]
+[ext_resource type="Script" uid="uid://cive33rue7gxc" path="res://sdr-hdr/sdr_hdr.gd" id="12_dleah"]
+[ext_resource type="Script" uid="uid://ow74i072fx6r" path="res://sdr-hdr/max_self_modulate.gd" id="13_tc2x0"]
+[ext_resource type="PackedScene" uid="uid://div25sd40yx1d" path="res://player/model/player.glb" id="14_vessl"]
+[ext_resource type="Material" uid="uid://byb8a73wgvytk" path="res://player/bullet/bullet_material.tres" id="15_cd3of"]
+[ext_resource type="Texture2D" uid="uid://dj46di0ip66q5" path="res://player/bullet/effect/FlarePolar.png" id="16_cyga7"]
+[ext_resource type="ArrayMesh" uid="uid://pok2ib14r47b" path="res://player/model/muzzle_flash_particle_mesh_Cone.mesh" id="17_8p81g"]
+[ext_resource type="Script" uid="uid://tcv6btiu8mf5" path="res://level/screenshot-animation-player.gd" id="18_cd3of"]
+[ext_resource type="Texture2D" uid="uid://8d78kbpqjumj" path="res://effects_shared/blob_shadow.tres" id="18_yls66"]
+
+[sub_resource type="CapsuleShape3D" id="1"]
+radius = 39.01255
+height = 78.0251
+
+[sub_resource type="Animation" id="2"]
+resource_name = "mawaru"
+length = 30.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 30),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -360, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_35gwb"]
+_data = {
+&"mawaru": SubResource("2")
+}
+
+[sub_resource type="Animation" id="Animation_rhqlf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hdr-mode-parent:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sdr-mode-parent:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_l5lfc"]
+resource_name = "new_animation"
+length = 6.0
+loop_mode = 1
+step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 3, 4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hdr-mode-parent:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4, 4.1666665, 5.8333335, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sdr-mode-parent:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4, 4.1666665, 5.8333335, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m3nah"]
+_data = {
+&"RESET": SubResource("Animation_rhqlf"),
+&"new_animation": SubResource("Animation_l5lfc")
+}
+
+[sub_resource type="SphereMesh" id="SphereMesh_ruenu"]
+radius = 0.003
+height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dleah"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("16_cyga7")
+
+[sub_resource type="Curve" id="Curve_tc2x0"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.791139, 0.990909), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Level" type="Node3D" unique_id=2071181795]
+script = ExtResource("1_k2rd1")
+
+[node name="SpawnedNodes" type="Node3D" parent="." unique_id=546714381]
+
+[node name="RobotSpawnpoints" type="Node3D" parent="." unique_id=1664634962]
+
+[node name="Marker3D1" type="Marker3D" parent="RobotSpawnpoints" unique_id=2124283373]
+transform = Transform3D(0.843905, 0, -0.536493, 0, 1, 0, 0.536493, 0, 0.843905, 71.5907, -6.05686, 46.2736)
+
+[node name="Marker3D2" type="Marker3D" parent="RobotSpawnpoints" unique_id=1557379291]
+transform = Transform3D(0.338334, 0, 0.941027, 0, 1, 0, -0.941027, 0, 0.338334, 53.2126, -6.05686, 15.9321)
+
+[node name="Marker3D3" type="Marker3D" parent="RobotSpawnpoints" unique_id=1439564090]
+transform = Transform3D(-0.164432, 0, 0.986389, 0, 1, 0, -0.986389, 0, -0.164432, -2.96096, -11.6923, 20.2343)
+
+[node name="Marker3D4" type="Marker3D" parent="RobotSpawnpoints" unique_id=984371939]
+transform = Transform3D(-0.164432, 0, 0.986389, 0, 1, 0, -0.986389, 0, -0.164432, -9.15526, -11.6923, -16.9238)
+
+[node name="PlayerSpawnpoints" type="Node3D" parent="." unique_id=1444321464]
+
+[node name="Marker3D1" type="Marker3D" parent="PlayerSpawnpoints" unique_id=583747703]
+transform = Transform3D(-0.575826, 0, -0.817573, 0, 1, 0, 0.817573, 0, -0.575826, 64.8183, -1.0765, 78.7639)
+
+[node name="Marker3D2" type="Marker3D" parent="PlayerSpawnpoints" unique_id=570594360]
+transform = Transform3D(-0.575826, 0, -0.817573, 0, 1, 0, 0.817573, 0, -0.575826, 64.818, -1.077, 80.764)
+
+[node name="Marker3D3" type="Marker3D" parent="PlayerSpawnpoints" unique_id=690315667]
+transform = Transform3D(-0.575826, 0, -0.817573, 0, 1, 0, 0.817573, 0, -0.575826, 64.818, -1.077, 76.764)
+
+[node name="Marker3D4" type="Marker3D" parent="PlayerSpawnpoints" unique_id=1259128664]
+transform = Transform3D(-0.575826, 0, -0.817573, 0, 1, 0, 0.817573, 0, -0.575826, 64.818, -1.077, 74.764)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1026703685]
+_spawnable_scenes = PackedStringArray("uid://cs1k22tdf04k4", "uid://byi6b08jpb2iw", "uid://jphgr3qep5")
+spawn_path = NodePath("../SpawnedNodes")
+
+[node name="Core" parent="." unique_id=377569993 instance=ExtResource("2_dyjl5")]
+
+[node name="Structure" parent="." unique_id=377365569 instance=ExtResource("3_dimgt")]
+
+[node name="Props" parent="." unique_id=772358968 instance=ExtResource("4_cj36n")]
+
+[node name="Lights" parent="." unique_id=2078051551 instance=ExtResource("5_70p4f")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=302303347]
+environment = ExtResource("6_vessl")
+
+[node name="VoxelGI" type="VoxelGI" parent="." unique_id=509160333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.09263, 1.28266, 2.88598)
+subdiv = 2
+size = Vector3(227.892, 97.6096, 234.056)
+data = ExtResource("7_cd3of")
+
+[node name="ReflectionProbes" type="Node3D" parent="." unique_id=572035832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0316315, 0.30191, -0.240242)
+visible = false
+
+[node name="ReflectionProbe1" type="ReflectionProbe" parent="ReflectionProbes" unique_id=150230651]
+transform = Transform3D(0.494055, 0, -0.869431, 0, 1, 0, 0.869431, 0, 0.494055, 28.1433, -18.8082, 71.0693)
+size = Vector3(74.7112, 100, 166.087)
+box_projection = true
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="ReflectionProbes" unique_id=1729682224]
+transform = Transform3D(0.999799, 0, -0.0200534, 0, 1, 0, 0.0200534, 0, 0.999799, 73.9972, 0, -12.2086)
+size = Vector3(71.6338, 100, 129.154)
+box_projection = true
+
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="ReflectionProbes" unique_id=757390612]
+transform = Transform3D(0.999799, 0, -0.0200534, 0, 1, 0, 0.0200534, 0, 0.999799, -0.204299, -8.98325, 0.0613261)
+size = Vector3(77.8268, 100, 74.2464)
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1782389014]
+stream = ExtResource("8_cyga7")
+autoplay = true
+
+[node name="SoundOutside" type="Area3D" parent="." unique_id=757448945]
+collision_mask = 0
+audio_bus_override = true
+audio_bus_name = &"Outside"
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="SoundOutside" unique_id=1714696268]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+depth = 100.0
+polygon = PackedVector2Array(-75.798, 98.0935, -18.4854, 34.621, -6.1658, 39.1739, 6.95718, 39.4417, 23.0262, 32.7463, 36.9526, 17.7486, 31.5629, 13.7491, 33.7076, 6.64486, 40.9698, 3.55431, 36.417, -21.6204, 26.5078, -30.1905, 93.7297, -71.4343, 118.637, 0.608329, 70.4297, 120.322, -36.9647, 128.089)
+
+[node name="SoundReactorRoom" type="Area3D" parent="." unique_id=1739376655]
+collision_mask = 0
+audio_bus_override = true
+audio_bus_name = &"Reactor"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SoundReactorRoom" unique_id=716667309]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+shape = SubResource("1")
+
+[node name="FlyingForklifts" type="Node3D" parent="." unique_id=1063830708]
+
+[node name="FlyingForklift1" parent="FlyingForklifts" unique_id=1745337647 instance=ExtResource("9_8p81g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.8049, 2.27771, 0)
+
+[node name="FlyingForklift2" parent="FlyingForklifts" unique_id=1273838945 instance=ExtResource("9_8p81g")]
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, -68.2496, 2.27771, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FlyingForklifts" unique_id=1211960058]
+libraries/ = SubResource("AnimationLibrary_35gwb")
+autoplay = &"mawaru"
+
+[node name="Debug" type="Label" parent="." unique_id=795225641]
+visible = false
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 14.0
+text = "FPS: 0
+VSync:
+Memory:"
+script = ExtResource("10_yls66")
+
+[node name="LightmapProbes" type="Node3D" parent="." unique_id=1171110663]
+
+[node name="LightmapProbe" type="LightmapProbe" parent="LightmapProbes" unique_id=171393598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.5296, 0.471584, 76.5951)
+
+[node name="LightmapProbe2" type="LightmapProbe" parent="LightmapProbes" unique_id=396724446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.6524, 0.471584, 80.586)
+
+[node name="LightmapProbe3" type="LightmapProbe" parent="LightmapProbes" unique_id=356846541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.0721, 0.471585, 85.3028)
+
+[node name="LightmapProbe4" type="LightmapProbe" parent="LightmapProbes" unique_id=27931285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.7611, 0.471585, 91.5065)
+
+[node name="LightmapProbe5" type="LightmapProbe" parent="LightmapProbes" unique_id=1333352016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.126, -1.71989, 93.7102)
+
+[node name="LightmapProbe6" type="LightmapProbe" parent="LightmapProbes" unique_id=911074256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.779, -3.99063, 81.5517)
+
+[node name="LightmapProbe7" type="LightmapProbe" parent="LightmapProbes" unique_id=1374711830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.303036, -3.99063, 88.031)
+
+[node name="LightmapProbe8" type="LightmapProbe" parent="LightmapProbes" unique_id=703949850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.3425, -3.99063, 75.6498)
+
+[node name="LightmapProbe9" type="LightmapProbe" parent="LightmapProbes" unique_id=1380202889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.6425, -3.99063, 69.996)
+
+[node name="LightmapProbe10" type="LightmapProbe" parent="LightmapProbes" unique_id=1476684792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.3363, -3.98122, 64.9444)
+
+[node name="LightmapProbe11" type="LightmapProbe" parent="LightmapProbes" unique_id=1987313659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.4825, -3.98122, 61.0453)
+
+[node name="LightmapProbe12" type="LightmapProbe" parent="LightmapProbes" unique_id=1686809057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.5419, -3.98122, 55.1641)
+
+[node name="LightmapProbe13" type="LightmapProbe" parent="LightmapProbes" unique_id=1596432124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.0176, -3.98122, 49.0469)
+
+[node name="LightmapProbe14" type="LightmapProbe" parent="LightmapProbes" unique_id=1509101090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.8073, -3.98122, 42.6597)
+
+[node name="LightmapProbe15" type="LightmapProbe" parent="LightmapProbes" unique_id=572080505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.8779, -3.98122, 33.9284)
+
+[node name="LightmapProbe16" type="LightmapProbe" parent="LightmapProbes" unique_id=1396209798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.797, -3.98122, 27.6531)
+
+[node name="LightmapProbe17" type="LightmapProbe" parent="LightmapProbes" unique_id=167686654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.1797, -3.98122, 16.2241)
+
+[node name="LightmapProbe18" type="LightmapProbe" parent="LightmapProbes" unique_id=1939436903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.3273, -3.98122, 23.7394)
+
+[node name="LightmapProbe19" type="LightmapProbe" parent="LightmapProbes" unique_id=135932448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.785, -3.98122, 21.009)
+
+[node name="LightmapProbe20" type="LightmapProbe" parent="LightmapProbes" unique_id=1989495564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.8539, -3.98122, 18.9289)
+
+[node name="LightmapProbe21" type="LightmapProbe" parent="LightmapProbes" unique_id=1763283254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.1967, -3.98122, 16.3164)
+
+[node name="LightmapProbe22" type="LightmapProbe" parent="LightmapProbes" unique_id=396859060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.6893, -3.98122, 13.8627)
+
+[node name="LightmapProbe23" type="LightmapProbe" parent="LightmapProbes" unique_id=594191633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.0421, -3.98122, 11.062)
+
+[node name="LightmapProbe24" type="LightmapProbe" parent="LightmapProbes" unique_id=1141217153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.1032, -3.98122, 8.37205)
+
+[node name="LightmapProbe25" type="LightmapProbe" parent="LightmapProbes" unique_id=1413217770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4103, -3.98122, 6.86614)
+
+[node name="LightmapProbe26" type="LightmapProbe" parent="LightmapProbes" unique_id=310517320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0878527, -2.106, -0.0146277)
+
+[node name="LightmapProbe27" type="LightmapProbe" parent="LightmapProbes" unique_id=2031025836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.557192, -10.2858, 20.5457)
+
+[node name="LightmapProbe28" type="LightmapProbe" parent="LightmapProbes" unique_id=1993406187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0311, -10.2858, 15.1947)
+
+[node name="LightmapProbe29" type="LightmapProbe" parent="LightmapProbes" unique_id=1056905720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4293, -10.2858, -8.03601)
+
+[node name="LightmapProbe30" type="LightmapProbe" parent="LightmapProbes" unique_id=2113744964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.47386, -10.2858, -19.8213)
+
+[node name="LightmapProbe31" type="LightmapProbe" parent="LightmapProbes" unique_id=1095019537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6666, -10.2858, -15.6046)
+
+[node name="LightmapProbe32" type="LightmapProbe" parent="LightmapProbes" unique_id=1022397285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.3694, -10.2858, 7.23363)
+
+[node name="GPUParticlesCollisionSDF3D" type="GPUParticlesCollisionSDF3D" parent="." unique_id=466713021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.1415, 0, 31.955)
+size = Vector3(140, 40, 140)
+resolution = 4
+texture = ExtResource("11_ruenu")
+
+[node name="SDR-HDR" type="Node" parent="." unique_id=554438664]
+script = ExtResource("12_dleah")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SDR-HDR" unique_id=1844059664]
+libraries/ = SubResource("AnimationLibrary_m3nah")
+autoplay = &"new_animation"
+
+[node name="max_value" type="Label" parent="SDR-HDR" unique_id=1434748342]
+offset_left = -335.0
+offset_top = 626.0
+offset_right = 945.0
+offset_bottom = 696.0
+theme_override_colors/font_color = Color(0.86036915, 0.8603692, 0.8603691, 1)
+theme_override_constants/outline_size = 26
+theme_override_font_sizes/font_size = 51
+text = "Max value: 1.0"
+horizontal_alignment = 1
+
+[node name="hdr-mode-parent" type="CanvasGroup" parent="SDR-HDR" unique_id=940905106]
+
+[node name="hdr-mode-stroke" type="Label" parent="SDR-HDR/hdr-mode-parent" unique_id=953645488]
+self_modulate = Color(0.48447844, 0.9236027, 1.2290804, 1)
+offset_left = -335.0
+offset_top = 423.0
+offset_right = 945.0
+offset_bottom = 665.0
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 44
+theme_override_font_sizes/font_size = 177
+text = "HDR"
+horizontal_alignment = 1
+script = ExtResource("13_tc2x0")
+sdr_self_modulate = Color(0.3882353, 0.7490196, 1, 1)
+
+[node name="hdr-mode" type="Label" parent="SDR-HDR/hdr-mode-parent" unique_id=1763573207]
+offset_left = -335.0
+offset_top = 423.0
+offset_right = 945.0
+offset_bottom = 665.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 177
+text = "HDR"
+horizontal_alignment = 1
+
+[node name="sdr-mode-parent" type="CanvasGroup" parent="SDR-HDR" unique_id=1201356379]
+
+[node name="sdr-mode-stroke" type="Label" parent="SDR-HDR/sdr-mode-parent" unique_id=1944092892]
+self_modulate = Color(0.48447844, 0.9236027, 1.2290804, 1)
+offset_left = -335.0
+offset_top = 423.0
+offset_right = 945.0
+offset_bottom = 665.0
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 44
+theme_override_font_sizes/font_size = 177
+text = "SDR"
+horizontal_alignment = 1
+script = ExtResource("13_tc2x0")
+sdr_self_modulate = Color(0.3882353, 0.7490196, 1, 1)
+
+[node name="sdr-mode" type="Label" parent="SDR-HDR/sdr-mode-parent" unique_id=1954749616]
+offset_left = -335.0
+offset_top = 423.0
+offset_right = 945.0
+offset_bottom = 665.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 177
+text = "SDR"
+horizontal_alignment = 1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1041546656]
+transform = Transform3D(0.6091499, 0, 0.7930551, 0, 1, 0, -0.7930551, 0, 0.6091499, 25.055706, -5.129004, 8.74751)
+current = true
+
+[node name="PlayerModel" parent="." unique_id=684696002 instance=ExtResource("14_vessl")]
+transform = Transform3D(0.7532476, 0, 0.6577371, 0, 1, 0, -0.6577371, 0, 0.7532476, 23.81497, -6.385716, 7.5696607)
+
+[node name="Robot_Skeleton" parent="PlayerModel" index="0" unique_id=139716280]
+transform = Transform3D(0.803991, 0, 0, 0, 0.803991, 0, 0, 0, 0.803991, 0, 0, 0)
+
+[node name="Skeleton3D" parent="PlayerModel/Robot_Skeleton" index="0" unique_id=476847516]
+bones/1/rotation = Quaternion(0.18808743, -0.0011787534, -0.006155084, 0.9821323)
+bones/2/rotation = Quaternion(-0.09549145, 0.00015771567, -0.0020308166, 0.99542814)
+bones/4/rotation = Quaternion(-0.041059785, 0.0008286449, -0.0018608109, 0.9991546)
+bones/5/rotation = Quaternion(0.18071474, -8.522399e-05, -0.0018764903, 0.9835338)
+bones/6/rotation = Quaternion(-0.017267546, 0.7702947, 0.6374368, -0.0047129057)
+bones/7/rotation = Quaternion(-0.0061071543, 0.707043, 0.70713186, 0.004177975)
+bones/8/rotation = Quaternion(0.9659259, 2.2176874e-08, 1.4597126e-07, 0.2588189)
+bones/11/rotation = Quaternion(4.16697e-07, 0.9305971, 0.36604506, -5.684669e-07)
+bones/12/rotation = Quaternion(4.1645205e-07, 0.9305971, 0.36604512, -5.691765e-07)
+bones/13/rotation = Quaternion(0.044297412, 0.95814234, -0.28245735, 0.014794341)
+bones/14/rotation = Quaternion(2.0956347e-07, 0.95916545, -0.28284588, -7.204359e-07)
+bones/15/rotation = Quaternion(-0.33968198, -0.35252887, -0.4703682, 0.7342298)
+bones/16/rotation = Quaternion(-0.61002153, 0.054745484, 0.15773585, 0.7745941)
+bones/17/rotation = Quaternion(-0.06673141, 0.006641548, -0.23613009, 0.9694047)
+bones/18/rotation = Quaternion(-0.08344611, -0.0013383002, -0.24145116, 0.9668176)
+bones/18/scale = Vector3(1.0000001, 1.0000001, 1.0000004)
+bones/19/rotation = Quaternion(-0.00071956095, 0.0007110264, 0.9991383, -0.041494075)
+bones/20/rotation = Quaternion(-0.03387173, -0.017717078, 0.98515785, 0.1673407)
+bones/21/rotation = Quaternion(7.3725755e-07, 3.8647822e-06, -5.6331785e-08, 1)
+bones/22/rotation = Quaternion(-0.15369178, -0.0597802, 0.003189716, 0.9863038)
+bones/22/scale = Vector3(0.9999999, 1, 1.0000004)
+bones/23/rotation = Quaternion(-0.1310408, -0.020251174, -0.0009017849, 0.9911698)
+bones/24/rotation = Quaternion(-0.216266, -0.119053476, 0.011903145, 0.96897566)
+bones/25/rotation = Quaternion(-0.30570626, -0.073770545, -0.012052347, 0.9491872)
+bones/25/scale = Vector3(0.9668845, 0.9668844, 0.96688455)
+bones/27/rotation = Quaternion(-0.04900023, 0.049000755, -0.7054094, 0.70540446)
+bones/28/rotation = Quaternion(1.1404363e-07, -0.008048194, 0.43818736, 0.89884764)
+bones/29/rotation = Quaternion(0.0042037508, 0.0061065666, 0.13700669, 0.9905424)
+bones/29/scale = Vector3(1.00001, 0.9999904, 0.99999994)
+bones/30/rotation = Quaternion(5.8282046e-07, -0.0040794825, 0.49646297, 0.8680484)
+bones/30/scale = Vector3(1, 1.0000001, 1.0000001)
+bones/32/rotation = Quaternion(7.5427334e-07, 3.8696367e-06, 0.0063416483, 0.9999799)
+bones/33/rotation = Quaternion(-0.15301491, -0.03435651, -0.006872559, 0.9876026)
+bones/33/scale = Vector3(0.9999999, 0.99999964, 1.0000006)
+bones/34/rotation = Quaternion(-0.21168476, -0.030021373, -0.00040765916, 0.97687674)
+bones/34/scale = Vector3(1, 1.0000002, 1.0000005)
+bones/35/rotation = Quaternion(-0.30567098, -0.11964213, 0.00075059995, 0.9445901)
+bones/36/rotation = Quaternion(-0.3828411, -0.07010991, -0.023891615, 0.92084014)
+bones/36/scale = Vector3(0.9187256, 0.91872555, 0.9187257)
+bones/38/rotation = Quaternion(7.4464987e-07, 3.8740955e-06, -2.7303332e-07, 1)
+bones/39/rotation = Quaternion(-0.10537893, -0.015622448, -0.0021868262, 0.99430704)
+bones/40/rotation = Quaternion(-0.31888795, -0.017757196, -0.0054272013, 0.94761056)
+bones/41/rotation = Quaternion(-0.45021352, -0.11827682, -0.018046465, 0.8848688)
+bones/42/rotation = Quaternion(-0.44764793, -0.071050085, -0.023222324, 0.89108026)
+bones/42/scale = Vector3(0.8112869, 0.811287, 0.811287)
+bones/45/rotation = Quaternion(0.18958183, -0.13761203, 0.9600753, 0.15289544)
+bones/47/rotation = Quaternion(-0.3411162, 0.011662184, 0.23569718, 0.9099179)
+bones/48/rotation = Quaternion(0.119568735, 0.07639259, 0.5998855, 0.7874039)
+bones/49/rotation = Quaternion(-0.26335096, -0.03455761, -0.13025394, 0.9552413)
+bones/50/rotation = Quaternion(-0.3607591, 0.3666339, 0.47226548, 0.71581966)
+bones/51/rotation = Quaternion(-0.5278812, 0.10270423, 0.07812914, 0.83945763)
+bones/52/rotation = Quaternion(-0.13398428, -0.030506346, 0.25998366, 0.95578563)
+bones/53/rotation = Quaternion(-0.115958035, -0.00505142, 0.21320166, 0.9700893)
+bones/53/scale = Vector3(1.0000002, 0.9999999, 1)
+bones/55/rotation = Quaternion(0.0021470927, 0.0021581633, 0.99995565, 0.008924563)
+bones/56/rotation = Quaternion(0.0138917575, -0.016891275, 0.9902888, 0.13729535)
+bones/56/scale = Vector3(1, 1.0000001, 0.99999994)
+bones/58/rotation = Quaternion(-0.148619, 0.026225282, 0.01868866, 0.98837006)
+bones/58/scale = Vector3(1.000004, 1.0000008, 0.99998873)
+bones/59/rotation = Quaternion(-0.13893375, 0.02257485, 0.0058772317, 0.9900269)
+bones/59/scale = Vector3(1.0000064, 1.0000005, 0.9999888)
+bones/60/rotation = Quaternion(-0.20671606, 0.11645724, -0.0354575, 0.97079813)
+bones/60/scale = Vector3(1.0000403, 1.0000046, 0.9999503)
+bones/61/rotation = Quaternion(-0.30570573, 0.07377054, 0.0120524075, 0.94918734)
+bones/61/scale = Vector3(0.96688443, 0.96688426, 0.9668845)
+bones/63/rotation = Quaternion(-0.14983112, -0.14982794, 0.6910499, 0.69105166)
+bones/64/rotation = Quaternion(0.00032923208, 0.0076829107, -0.5453706, 0.8381598)
+bones/64/scale = Vector3(0.9999775, 0.9999996, 1.000001)
+bones/65/rotation = Quaternion(0.003202117, -0.0059053483, -0.13694365, 0.99055606)
+bones/65/scale = Vector3(0.9999529, 1.0000476, 0.9999988)
+bones/66/rotation = Quaternion(-0.00051159365, 0.0040244274, -0.5993819, 0.8004529)
+bones/66/scale = Vector3(0.99999994, 1, 1)
+bones/69/rotation = Quaternion(-0.14812525, 0.027299128, 0.028937701, 0.9881681)
+bones/69/scale = Vector3(1.0000017, 1.000003, 0.99998873)
+bones/70/rotation = Quaternion(-0.21686505, 0.023880465, 0.008861889, 0.97586924)
+bones/71/rotation = Quaternion(-0.29630923, 0.11437278, -0.048269056, 0.9469899)
+bones/71/scale = Vector3(1.0000359, 0.9999934, 0.99995995)
+bones/72/scale = Vector3(0.91872555, 0.91872555, 0.91872555)
+bones/75/rotation = Quaternion(-0.44764748, 0.07105009, 0.023222342, 0.89108056)
+bones/77/rotation = Quaternion(-0.098702304, 0.031422187, 0.022724852, 0.99436116)
+bones/77/scale = Vector3(1.000004, 1.0000012, 0.99999)
+bones/78/rotation = Quaternion(-0.326135, 0.025527572, 0.011713392, 0.9449059)
+bones/78/scale = Vector3(1.0000068, 0.99999684, 0.999987)
+bones/79/rotation = Quaternion(-0.43718696, 0.1087673, -0.06876645, 0.8901171)
+bones/79/scale = Vector3(1.000028, 0.99996036, 0.9999904)
+bones/81/rotation = Quaternion(-0.13998266, -0.078611426, 0.97557133, 0.14995244)
+bones/81/scale = Vector3(1.0000339, 0.9999979, 0.99995846)
+bones/83/rotation = Quaternion(-0.49999928, -0.49999902, 0.5000024, 0.49999925)
+bones/84/rotation = Quaternion(0.49998435, -0.4999846, 0.500014, 0.50001705)
+bones/85/rotation = Quaternion(0.49998435, -0.49998465, 0.50001395, 0.50001705)
+bones/86/rotation = Quaternion(0.49998435, -0.49998465, 0.50001395, 0.50001705)
+bones/89/rotation = Quaternion(7.450581e-09, 3.7252899e-09, 1, -7.450582e-09)
+bones/95/rotation = Quaternion(-0.25629428, -0.007662894, 0.037203517, 0.9658522)
+bones/96/rotation = Quaternion(0.15147004, -0.120898634, -0.41614607, 0.8884046)
+bones/97/rotation = Quaternion(-0.106961764, 0.07892573, 0.3965513, 0.9083375)
+bones/98/rotation = Quaternion(0.9988837, 0.0012394153, 0.00013158553, -0.04722079)
+bones/99/rotation = Quaternion(0.6955644, 0.16596392, 0.5137756, -0.4740053)
+bones/100/rotation = Quaternion(-0.15976025, -0.2561022, 0.9134476, -0.27295035)
+bones/101/rotation = Quaternion(-0.22976199, -0.31770033, 0.87657887, -0.2790797)
+bones/102/rotation = Quaternion(0.39057815, 0.4029109, -0.78753567, 0.25475287)
+bones/103/rotation = Quaternion(0.08639061, -0.02984796, 0.03526598, 0.9951895)
+bones/104/rotation = Quaternion(-0.6161307, 0.27004275, 0.63310647, 0.38293102)
+bones/105/rotation = Quaternion(0.16138752, -0.15148449, 0.6321315, 0.7425741)
+bones/106/rotation = Quaternion(0.25146052, -0.35856667, 0.5616897, 0.70192754)
+bones/107/rotation = Quaternion(-0.3970094, 0.5342914, -0.45314026, -0.59294206)
+bones/108/rotation = Quaternion(0.029123813, 0.03607846, 0.032181874, 0.998406)
+bones/109/rotation = Quaternion(0.99767774, 9.469978e-10, -1.9789279e-10, -0.06811109)
+bones/110/rotation = Quaternion(0.99683404, -9.2837016e-10, -7.404952e-11, -0.07951007)
+bones/111/rotation = Quaternion(0.99683416, 0, 0, -0.07951002)
+bones/112/rotation = Quaternion(0.99601835, 0.00092829205, -2.9478722e-05, -0.089143805)
+bones/113/rotation = Quaternion(0.9995641, -0.000828218, -0.00020313624, -0.02950998)
+bones/114/rotation = Quaternion(0.0023251015, 0.7582975, 0.65189904, 0.002667044)
+bones/115/rotation = Quaternion(0.0022578517, 0.7582805, 0.65191925, 0.0026261695)
+bones/116/rotation = Quaternion(0.9157411, 0.077160135, -0.057655927, 0.39005172)
+bones/116/scale = Vector3(1.0000002, 1.0000068, 1.0000043)
+bones/117/rotation = Quaternion(0.18575123, 6.794427e-08, -1.4220646e-08, 0.9825968)
+bones/117/scale = Vector3(1.0000001, 0.9999995, 0.99999845)
+bones/118/rotation = Quaternion(0.083365776, -2.042212e-09, -3.7660115e-09, 0.996519)
+bones/119/rotation = Quaternion(-0.5151237, -0.11862414, 0.019791394, 0.8486366)
+bones/119/scale = Vector3(1.0000008, 0.9999991, 1.0000015)
+bones/120/rotation = Quaternion(1.9479415e-08, 0.9593813, -0.28211272, -3.9834006e-08)
+bones/121/rotation = Quaternion(-0.38443583, 1.2908055e-09, -6.5906467e-09, 0.92315173)
+bones/122/rotation = Quaternion(0.99109185, -1.9438205e-07, 7.0490165e-09, 0.1331803)
+bones/122/scale = Vector3(0.9999998, 1.0000008, 1.000058)
+bones/124/rotation = Quaternion(0.9709963, -0.08042086, 0.07062307, 0.21380146)
+bones/124/scale = Vector3(1.0000006, 1.0000056, 1.0000045)
+bones/125/rotation = Quaternion(0.19585626, 5.583121e-08, -1.12964695e-08, 0.9806326)
+bones/125/scale = Vector3(1, 0.9999998, 0.9999988)
+bones/126/rotation = Quaternion(0.069189526, 1.8073024e-09, 3.759136e-09, 0.99760354)
+bones/127/rotation = Quaternion(-0.61231, 0.06520017, -0.08532531, 0.7832912)
+bones/127/scale = Vector3(0.9999996, 1.0000002, 1.000002)
+bones/128/rotation = Quaternion(5.7070597e-09, 0.9400036, -0.3411647, -4.392671e-08)
+bones/129/rotation = Quaternion(-0.38443583, -2.0068731e-09, 4.8711435e-09, 0.92315173)
+bones/130/rotation = Quaternion(0.99011695, -4.860577e-07, 2.2775811e-08, 0.14024411)
+bones/130/scale = Vector3(0.99999994, 1.0000013, 1.0000572)
+bones/135/rotation = Quaternion(0.99494386, -3.6215356e-10, 0.10043271, 3.5876966e-09)
+
+[node name="GunBone" type="BoneAttachment3D" parent="PlayerModel/Robot_Skeleton/Skeleton3D" index="5" unique_id=1207276058]
+transform = Transform3D(0.26226985, 0.15795903, -0.95199543, 0.5623579, 0.7767296, 0.28377056, 0.7843609, -0.6097048, 0.11486962, -0.32620043, 1.0773463, -0.060800925)
+bone_name = "hand.R"
+bone_idx = 55
+
+[node name="ShootFrom" type="Marker3D" parent="PlayerModel/Robot_Skeleton/Skeleton3D/GunBone" unique_id=1435478669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="ShootParticle" type="CPUParticles3D" parent="PlayerModel/Robot_Skeleton/Skeleton3D/GunBone/ShootFrom" unique_id=1095000198]
+transform = Transform3D(1, 2.04891e-08, 0, 3.21306e-08, 1, 5.58794e-09, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("15_cd3of")
+cast_shadow = 0
+emitting = false
+amount = 10
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.79
+mesh = SubResource("SphereMesh_ruenu")
+direction = Vector3(0, 0, -1)
+spread = 15.0
+gravity = Vector3(0, -3, 0)
+
+[node name="MuzzleFlash" type="CPUParticles3D" parent="PlayerModel/Robot_Skeleton/Skeleton3D/GunBone/ShootFrom" unique_id=992720772]
+transform = Transform3D(1, 0, -2.00234e-08, 1.21072e-08, -4.37722e-08, -1, -2.98023e-08, 1, -4.74975e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_dleah")
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.1
+one_shot = true
+explosiveness = 1.0
+mesh = ExtResource("17_8p81g")
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.75
+scale_amount_max = 0.75
+scale_amount_curve = SubResource("Curve_tc2x0")
+color = Color(0.12549, 0.627451, 1, 0.376471)
+
+[node name="AnimationPlayer" parent="PlayerModel" index="1" unique_id=370354608]
+callback_mode_process = 0
+script = ExtResource("18_cd3of")
+
+[node name="Decal" type="Decal" parent="PlayerModel" unique_id=324847089]
+size = Vector3(1.5, 2, 1.5)
+texture_albedo = ExtResource("18_yls66")
+albedo_mix = 0.5
+upper_fade = 3.63772
+lower_fade = 1.0
+
+[editable path="PlayerModel"]

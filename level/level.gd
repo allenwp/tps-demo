@@ -24,22 +24,22 @@ func _ready() -> void:
 	else:
 		setup_lightmapgi()
 
-	if multiplayer.is_server():
-		# Server will spawn the red robots
-		for child in robot_spawn_points.get_children():
-			spawn_robot(child)
-
-		# Then spawn already connected players at random location
-		randomize()
-		var spawn_points = player_spawn_points.get_children()
-		spawn_points.shuffle()
-		add_player(1, spawn_points.pop_front())
-		for id in multiplayer.get_peers():
-			add_player(id, spawn_points.pop_front())
-
-		# Then spawn/despawn players as they connect/disconnect
-		multiplayer.peer_connected.connect(add_player)
-		multiplayer.peer_disconnected.connect(del_player)
+	#if multiplayer.is_server():
+		## Server will spawn the red robots
+		#for child in robot_spawn_points.get_children():
+			#spawn_robot(child)
+#
+		## Then spawn already connected players at random location
+		#randomize()
+		#var spawn_points = player_spawn_points.get_children()
+		#spawn_points.shuffle()
+		#add_player(1, spawn_points.pop_front())
+		#for id in multiplayer.get_peers():
+			#add_player(id, spawn_points.pop_front())
+#
+		## Then spawn/despawn players as they connect/disconnect
+		#multiplayer.peer_connected.connect(add_player)
+		#multiplayer.peer_disconnected.connect(del_player)
 
 
 func setup_sdfgi() -> void:
